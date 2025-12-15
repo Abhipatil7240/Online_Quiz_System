@@ -74,7 +74,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.abhishek.proquizapp.ProQuizAppApplication</mainClass>
+                    <mainClass>com.example.proquizapp.ProQuizAppApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
