@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Online Quiz System</h1>
+    <p>Test your knowledge with a quick multiple-choice quiz.</p>
+
+    <form th:action="@{/start}" method="post">
+        <button class="btn" type="submit">Start Quiz</button>
+    </form>
+</div>
+
+</body>
+</html>

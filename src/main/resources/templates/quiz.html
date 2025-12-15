@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="quiz-meta">
+        <div class="meta-left">
+            <div class="muted" th:text="'Question ' + ${currentIndex} + ' of ' + ${totalQuestions}"></div>
+        </div>
+        <div class="meta-right">
+            <div class="progress" aria-label="Question progress">
+                <div class="progress-bar" th:style="'width: ' + (${totalQuestions} == 0 ? 0 : (${currentIndex} * 100 / ${totalQuestions})) + '%;'" aria-hidden="true"></div>
+            </div>
+        </div>
+    </div>
+
+    <h2 th:text="${question.questionTitle()}"></h2>
+
+    <form th:action="@{/submit}" method="post">
+        <input type="hidden" name="questionId" th:value="${questionId}">
+        <div class="options">
+            <div class="option">
+                <input type="radio" id="opt1" name="answer" th:value="${question.option1()}" th:checked="${selectedAnswer} == ${question.option1()}" required>
+                <label for="opt1" th:text="${question.option1()}"></label>
+            </div>
+            <div class="option">
+                <input type="radio" id="opt2" name="answer" th:value="${question.option2()}" th:checked="${selectedAnswer} == ${question.option2()}">
+                <label for="opt2" th:text="${question.option2()}"></label>
+            </div>
+            <div class="option">
+                <input type="radio" id="opt3" name="answer" th:value="${question.option3()}" th:checked="${selectedAnswer} == ${question.option3()}">
+                <label for="opt3" th:text="${question.option3()}"></label>
+            </div>
+            <div class="option">
+                <input type="radio" id="opt4" name="answer" th:value="${question.option4()}" th:checked="${selectedAnswer} == ${question.option4()}">
+                <label for="opt4" th:text="${question.option4()}"></label>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="btn secondary" type="submit" formaction="/prev" formnovalidate th:disabled="${currentIndex} <= 1">Prev</button>
+            <button class="btn" type="submit" th:text="${currentIndex} == ${totalQuestions} ? 'Finish' : 'Next'"></button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
