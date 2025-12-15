@@ -21,15 +21,15 @@ A production-ready full-stack quiz application built with Java 17 and Spring Boo
 - Structured JSON logging for observability
 
 ## Architecture & Packages
-- `com.abhishek.proquizapp.ProQuizAppApplication` (main app)
-- `com.abhishek.proquizapp.entity` (JPA entities)
-- `com.abhishek.proquizapp.repository` (Spring Data JPA repositories)
-- `com.abhishek.proquizapp.dto` (API contracts as Java records)
-- `com.abhishek.proquizapp.service` (session-scoped business logic)
-- `com.abhishek.proquizapp.controller` (Thymeleaf MVC)
-- `com.abhishek.proquizapp.controller.api` (REST API, Swagger-annotated)
-- `com.abhishek.proquizapp.exception` (global exception handling)
-- `com.abhishek.proquizapp.config` (OpenAPI + Security configuration)
+- `com.example.proquizapp.ProQuizAppApplication` (main app)
+- `com.example.proquizapp.entity` (JPA entities)
+- `com.example.proquizapp.repository` (Spring Data JPA repositories)
+- `com.example.proquizapp.dto` (API contracts as Java records)
+- `com.example.proquizapp.service` (session-scoped business logic)
+- `com.example.proquizapp.controller` (Thymeleaf MVC)
+- `com.example.proquizapp.controller.api` (REST API, Swagger-annotated)
+- `com.example.proquizapp.exception` (global exception handling)
+- `com.example.proquizapp.config` (OpenAPI + Security configuration)
 
 ## Getting Started
 
